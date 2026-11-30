@@ -1,0 +1,14 @@
+Application MyApp {
+    start Home;
+
+    Page Home {
+        Header {
+            title: "Home Page";
+        }
+        Body {
+        }
+    }
+
+    Controller HomeController controls Home {
+    }
+}

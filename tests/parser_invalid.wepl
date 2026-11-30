@@ -1,0 +1,28 @@
+Application TestApp {
+    start Home
+
+    Page Home {
+        Header {
+            title: "Home Page";
+        Body {
+            Input text username {
+                label "Username";
+                required: true;
+            }
+
+            Output text result {
+                value: 10 + ;
+            }
+        }
+    }
+
+    Controller HomeController controls Home {
+        int count = 5;
+
+        if (count > 0 {
+            go Home;
+        }
+    }
+}
+
+ExtraCode

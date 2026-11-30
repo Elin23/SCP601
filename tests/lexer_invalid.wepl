@@ -1,0 +1,23 @@
+// LEX001: Unknown characters
+int age = 25@;
+int count = 10$;
+
+// LEX002: Strings without a closing quote
+string name = "Hello
+string message = "Welcome
+
+// LEX003: Unsupported escape sequences
+string name = "Hello\q";
+string message = "Welcome\x";
+
+// Test combined string errors
+string first = "Hello\q
+string second = "Welcome\
+
+// Check if the lexer continues after errors
+int numberOfUsers = 10;
+string projectName = "WePL";
+
+// LEX004: Block comment without a closing symbol
+/* This comment is not closed
+   WePL Compiler Project

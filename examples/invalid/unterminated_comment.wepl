@@ -1,0 +1,8 @@
+// A valid single-line comment
+int age = 25;
+
+/* A valid block comment */
+double price = 10.5;
+
+/* This comment is not closed
+   WePL Compiler Project

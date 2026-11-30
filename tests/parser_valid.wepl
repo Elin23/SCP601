@@ -1,0 +1,167 @@
+Application StudentApp {
+    start Home;
+
+    Theme Modern {
+        color: "#333333";
+        background: "#f5f5f5";
+        font: "Arial";
+        spacing: "15px";
+    }
+
+    Page BasePage {
+        Header {
+            title: "Student Application";
+        }
+        Body {
+            Output text footer {
+                value: "WePL Project";
+            }
+        }
+    }
+
+    Page Home extends BasePage {
+        Header {
+            title: "Registration";
+        }
+
+        Body {
+            Theme Modern;
+
+            Data {
+                string errorMessage = "";
+                int count = 0;
+                double score = 12.5;
+                boolean active = true;
+            }
+
+            Container mainContainer {
+                Layout column {
+                    Input text username {
+                        label: "Username";
+                        required: true;
+                        minLength: 3;
+                        maxLength: 30;
+                    }
+
+                    Input password userPassword {
+                        label: "Password";
+                        required: true;
+                    }
+
+                    Input email userEmail {
+                        label: "Email";
+                    }
+
+                    Input number age {
+                        label: "Age";
+                        min: 18;
+                        max: 65;
+                        value: 18;
+                    }
+
+                    Input radio gender {
+                        label: "Gender";
+                        options: ["Male", "Female"];
+                    }
+
+                    Input checkbox accepted {
+                        label: "Accept terms";
+                        value: false;
+                    }
+
+                    Input select department {
+                        label: "Department";
+                        options: ["ITE", "TIC", "BA"];
+                        on change: HomeController;
+                    }
+
+                    Output text message {
+                        value: errorMessage;
+                    }
+
+                    Button registerButton {
+                        label: "Register";
+                        on submit: HomeController;
+
+                        Style {
+                            background: "blue";
+                            color: "white";
+                        }
+                    }
+                }
+            }
+
+            link nextPage: Result {
+                label: "Result page";
+            }
+
+            Responsive 600 {
+                Layout column;
+                Style {
+                    padding: "10px";
+                }
+            }
+        }
+    }
+
+    Page Result {
+        Header {
+            title: "Result";
+        }
+
+        Body {
+            Data {
+                string summary = "";
+            }
+
+            Layout grid {
+                Style {
+                    columns: 2;
+                }
+
+                Card resultCard {
+                    Output text resultText {
+                        value: summary;
+                    }
+
+                    Output image logo {
+                        value: "logo.png";
+                        label: "WePL logo";
+                    }
+                }
+            }
+
+            Button backButton {
+                label: "Back";
+                on click: ResultController;
+            }
+        }
+    }
+
+    Controller HomeController controls Home {
+        int result = 10 + 5 * 2;
+        int total = (10 + 5) * 2;
+
+        double average = 15.5 / 2;
+        int remainder = 10 % 3;
+
+        int negative = -5;
+
+        boolean valid = age >= 18 && age <= 65;
+        boolean check = !false || true;
+
+        count = count + 1;
+
+        if (username != "" && valid && accepted) {
+            send Result.summary = username;
+            go Result;
+        } else {
+            error Home.errorMessage = "Invalid registration data";
+            go Home;
+        }
+    }
+
+    Controller ResultController controls Result {
+        go Home;
+    }
+}

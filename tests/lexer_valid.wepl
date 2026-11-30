@@ -1,0 +1,150 @@
+// Test application and page keywords
+Application start
+Page extends Header title Body
+Controller controls
+
+// Test input, output and data keywords
+Input Output Data
+string int double boolean
+true false
+
+// Test conditions and navigation
+if else
+go link
+
+// Test event keywords
+on click submit change
+
+// Test input types
+text password number email
+radio checkbox select
+
+// Test element properties
+value label required
+
+// Test design keywords
+Style Theme Layout Card
+Container Button Responsive
+
+// Test identifiers
+MyApp Home username
+InputField PageName Page1
+input page application
+_value value1 x123
+
+// Test integer numbers
+0 7 25 100 2026 123456789
+
+// Test decimal numbers
+0.0 0.5 3.14 10.0
+125.75 1000.123 0.001
+
+// Test arithmetic operators
++ - * / %
+10+5
+10-5
+-25
+-3.14
+5*2
+10/2
+10%3
+
+// Test comparison operators
+== != >= <= > <
+a==b
+a!=b
+a>=b
+a<=b
+
+// Test logical operators
+&& || !
+!active
+true&&false
+true || false
+
+// Test assignment
+=
+age = 18;
+
+// Test separators
+{ } ( ) [ ] : ; ,
+
+// Test expressions
+(10 + 5) * 2
+[1, 2, 3]
+age >= 18 && age <= 65
+active != false
+
+// Test normal and empty strings
+"Hello World"
+"Welcome to WePL"
+""
+"مشروعنا لمادة المترجمات"
+
+// Test escape sequences
+"Welcome to \"WePL\""
+"C:\\Users\\Documents"
+"Hello\nWorld"
+"Name\tAge"
+"Hello\rWorld"
+"\""
+"\\"
+
+// Test keywords and numbers inside strings
+"123"
+"true"
+"Page"
+"Input"
+"5 + 3"
+
+// Test single-line comments
+//
+// This is a comment
+// تعليق باللغة العربية
+
+// Test block comments
+/**/
+
+/*
+    WePL Compiler Project
+    Multi-line comment
+*/
+
+// Test comments after code
+int age = 25; // User age
+
+// Test comments between tokens
+10/* comment */+5
+/* First */ int count = 5; /* Second */
+
+// Test comment symbols inside strings
+"//"
+"/*"
+"*/"
+"// This is a string"
+"/* This is also a string */"
+"https://svuonline.org"
+
+// Test a complete application
+Application MyApp {
+    start Home;
+
+    Page Home {
+        Header {
+            title: "Home Page";
+        }
+
+        Body {
+        }
+    }
+
+    Controller HomeController controls Home {
+        if (age >= 18) {
+            go Home;
+        } else {
+            go ErrorPage;
+        }
+    }
+}
+
+// End of file comment
